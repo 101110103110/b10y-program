@@ -11,13 +11,8 @@
     />
   </head>
     <style>
-      /* --- SECTION 3: PROGRAM & FACULTY --- */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+      
+/* --- SECTION 3: PROGRAM & FACULTY --- */
 
 .program-section {
   font-family: "Inter", sans-serif;
@@ -75,6 +70,7 @@
   display: block;
   font-weight: 700;
   font-size: 14px;
+  margin-top: 5px; /* New */
   margin-bottom: 15px;
   line-height: 1.2; /* Matches Case Name line-height for alignment */
   white-space: nowrap;
@@ -95,7 +91,7 @@
 .case-name {
   font-size: 16px;
   font-weight: 700;
-  margin-top: 0;
+  margin-top: 3px; /* Fix */
   margin-bottom: 15px;
   line-height: 1.2;
 }
@@ -168,6 +164,13 @@
   .program-row.break-row {
     flex-direction: row;
     align-items: center;
+  }
+
+  .speaker-name {
+    margin-top: 2px; /* Fix */
+  }
+  .case-name {
+    margin-top: 0; /* Fix */
   }
 }
 
