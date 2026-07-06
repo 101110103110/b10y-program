@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BARIAlink - 10 Year Anniversary</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+    <style>
+      /* --- SECTION 3: PROGRAM & FACULTY --- */
+
+.program-section {
+  font-family: "Inter", sans-serif;
+  background-color: #ffffff;
+  padding: 80px 0;
+  color: #000000;
+}
+
+.program-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.program-main-title {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 60px;
+  letter-spacing: -0.02em;
+}
+
+/* --- Shared Row Styles --- */
+.program-row {
+  display: flex;
+  padding: 40px 0;
+  border-bottom: 1px solid #333333;
+}
+
+/* 1. Time Column - Orange & Bold */
+.time-col {
+  flex: 0 0 100px;
+  color: #ff7a00;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* 2. Content Area - Alignment for Speaker & Case Details */
+.content-col {
+  flex: 1;
+  display: flex;
+  align-items: flex-start; /* Aligns John Doe and Case Name to the top */
+  gap: 60px;
+}
+
+/* --- Speaker Block (Faculty) --- */
+.speaker-block {
+  flex: 0 0 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.speaker-name {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 15px;
+  line-height: 1.2; /* Matches Case Name line-height for alignment */
+  white-space: nowrap;
+}
+
+.speaker-avatar {
+  width: 70px;
+  height: 70px;
+  background-color: #e5e5e5;
+  border-radius: 50%;
+}
+
+/* --- Session Info (Text Area) --- */
+.session-info {
+  flex: 1;
+}
+
+.case-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.case-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333333;
+  max-width: 600px;
+}
+
+/* --- Lunchbreak Specific Styles --- */
+.program-row.break-row {
+  align-items: center; /* Vertically centers 9:00 and Lunchbreak */
+  padding: 35px 0;
+}
+
+.break-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+}
+
+/* --- RESPONSIVE (MOBILE VIEW) --- */
+@media (max-width: 768px) {
+  .program-section {
+    padding: 50px 0;
+  }
+
+  .program-main-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  /* Stack speaker/case details but keep time to the left */
+  .program-row {
+    padding: 30px 0;
+    gap: 15px;
+    align-items: flex-start; /* Revert Lunchbreak alignment for stacking logic */
+  }
+
+  .time-col {
+    flex: 0 0 60px;
+    font-size: 18px;
+  }
+
+  .content-col {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Pin everything to the left for mobile */
+  .speaker-block {
+    align-items: flex-start;
+    flex: none;
+  }
+
+  .speaker-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .case-description {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  /* Ensure Break Row stays on one line on mobile if possible */
+  .program-row.break-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Fix to review */
+
+.speaker-block {
+  max-width: 100px;
+}
+
+    </style>
+  <body>
+    <section class="program-section">
+      <div class="program-container">
+        <h2 class="program-main-title">Program/Faculty</h2>
+
+        <div class="program-row">
+          <div class="time-col">10:00</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Welcoming</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">10:30</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Bruno Dillemans</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Bruno_Dillemans.png?lmsauth=aec01ac654f8776d291740987b9e1837e1d45264"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Introduction and History of BARIAlink</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">10:40</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Antonio Torres</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Antonio_Torres_v2.png?lmsauth=a8f899876f7d88ffcb8bc9271828fea0cf0c067b"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Life Story of Dr. Bruno Dillemans</h3>
+              <p class="case-description">
+                Dr. Antonio Torres (Spain) – Dr. Shashank Shah (India) – Dr. Ala
+                Wafa (Libya)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">11:00</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Highlights of BARIAlink</h3>
+              <p class="case-description">Most complex revisional cases</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Andrei Keidar</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Andrei_Keidar_v2.png?lmsauth=cf807cec02d956d24e8ac74bafd622e69708cde2"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Severe Recurrent Malnutrition and Infertility 13 years after
+                Duodenal Switch
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Mohamed Diaa Sarhan</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Mohamed_Diaa_Sarhan_v2.png?lmsauth=dd36b137858be92ed0f2739352eddb5c9be2cfb9"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Challenging Revisional Roux-en-Y Gastric Bypass after Butterfly
+                Gastroplasty
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Bruno Dillemans</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Bruno_Dillemans.png?lmsauth=aec01ac654f8776d291740987b9e1837e1d45264"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Late-onset Dysphagia after Gastric Band Removal: Beware!
+              </h3>
+              <p class="case-description">
+                Dr. Bruno Dillemans – Dr. Nick De Wever
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">11:40</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Highlights of BARIAlink</h3>
+              <p class="case-description">Most innovative cases</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. François Pattou</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Double Tract for Persistent Functional Hypoglycemia following
+                Roux-en-Y Gastric Bypass
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Karim Sabry</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                The Magnetic Philosophy without Magnets: A Non-Divided Single
+                Anastomosis Duodeno-Ileal Bypass with Sleeve Gastrectomy concept
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Antonio Torres</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Antonio_Torres_v2.png?lmsauth=a8f899876f7d88ffcb8bc9271828fea0cf0c067b"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Revisional Magnetic/Endoscopic Side-to-Side Duodeno-Ileostomy
+                (MAGDI) to Single Anastomosis Duodeno-Ileal Bypass with Sleeve
+                Gastrectomy
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">12:20</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Highlights of BARIAlink</h3>
+              <p class="case-description">Most horrific cases</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Salim Abunnaja</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                From Crisis to Recovery: Emergency Gastric Bypass Reversal
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Ala Wafa</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Ala_Wafa.png?lmsauth=8fe85c73e4f2bbfb54ac2a73d600353224e24d27"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Bleeding Mishap with a Fountain of Blood
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Guillermo Borjas</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Management of Acute Anastomotic Leakage after One Anastomosis
+                Gastric Bypass
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">13:00</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Lunch</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">14:00</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Jacques Himpens</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Four Decades of Evolution of Bariatric and Metabolic Surgery
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">14:20</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Future of Metabolic Bariatric Surgery - Part 1
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Christine Stier</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Endoluminal</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Francesco Rubino</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://www.barialink.com/files/19522/Dr._Francesco_Rubino_v2.png?lmsauth=e7acfa21ea434690a52e10884c278532af3bc58b"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Medication</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">15:30</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Future of Metabolic Bariatric Surgery - Part 2
+              </h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Eduardo Parra</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Robotics</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col"></div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name">Dr. Alexis Sanchez</span>
+              <div>
+                <img
+                  class="speaker-avatar"
+                  src="https://placehold.co/400x400/EEE/31343C"
+                />
+              </div>
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">AI</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">16:10</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">
+                Open Debate: Challenges and Future of BARIAlink
+              </h3>
+              <p class="case-description">
+                <!-- Dr. Shashank Shah (India) – Dr. Ala Wafa (Libya) – Dr. Matthias
+                Lannoo (Belgium) – Radhika Shah (India) -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-row">
+          <div class="time-col">17:00</div>
+          <div class="content-col">
+            <div class="speaker-block">
+              <span class="speaker-name"></span>
+              <!--<div class="speaker-avatar"></div>-->
+            </div>
+            <div class="session-info">
+              <h3 class="case-name">Award Session</h3>
+              <p class="case-description"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
