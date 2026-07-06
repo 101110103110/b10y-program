@@ -11,8 +11,7 @@
     />
   </head>
     <style>
-      
-/* --- SECTION 3: PROGRAM & FACULTY --- */
+      /* --- Section 3 --- */
 
 .program-section {
   font-family: "Inter", sans-serif;
@@ -34,14 +33,12 @@
   letter-spacing: -0.02em;
 }
 
-/* --- Shared Row Styles --- */
 .program-row {
   display: flex;
   padding: 40px 0;
   border-bottom: 1px solid #333333;
 }
 
-/* 1. Time Column - Orange & Bold */
 .time-col {
   flex: 0 0 100px;
   color: #ff7a00;
@@ -50,15 +47,13 @@
   line-height: 1.2;
 }
 
-/* 2. Content Area - Alignment for Speaker & Case Details */
 .content-col {
   flex: 1;
   display: flex;
-  align-items: flex-start; /* Aligns John Doe and Case Name to the top */
+  align-items: flex-start;
   gap: 60px;
 }
 
-/* --- Speaker Block (Faculty) --- */
 .speaker-block {
   flex: 0 0 120px;
   display: flex;
@@ -70,9 +65,9 @@
   display: block;
   font-weight: 700;
   font-size: 14px;
-  margin-top: 5px; /* New */
+  margin-top: 5px; /* Fix */
   margin-bottom: 15px;
-  line-height: 1.2; /* Matches Case Name line-height for alignment */
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -83,7 +78,6 @@
   border-radius: 50%;
 }
 
-/* --- Session Info (Text Area) --- */
 .session-info {
   flex: 1;
 }
@@ -103,9 +97,8 @@
   max-width: 600px;
 }
 
-/* --- Lunchbreak Specific Styles --- */
 .program-row.break-row {
-  align-items: center; /* Vertically centers 9:00 and Lunchbreak */
+  align-items: center;
   padding: 35px 0;
 }
 
@@ -116,7 +109,12 @@
   line-height: 1;
 }
 
-/* --- RESPONSIVE (MOBILE VIEW) --- */
+/* Fix */
+
+.speaker-block {
+  max-width: 100px;
+}
+
 @media (max-width: 768px) {
   .program-section {
     padding: 50px 0;
@@ -127,11 +125,10 @@
     margin-bottom: 30px;
   }
 
-  /* Stack speaker/case details but keep time to the left */
   .program-row {
     padding: 30px 0;
     gap: 15px;
-    align-items: flex-start; /* Revert Lunchbreak alignment for stacking logic */
+    align-items: flex-start;
   }
 
   .time-col {
@@ -144,7 +141,6 @@
     gap: 20px;
   }
 
-  /* Pin everything to the left for mobile */
   .speaker-block {
     align-items: flex-start;
     flex: none;
@@ -160,7 +156,6 @@
     max-width: 100%;
   }
 
-  /* Ensure Break Row stays on one line on mobile if possible */
   .program-row.break-row {
     flex-direction: row;
     align-items: center;
@@ -173,13 +168,6 @@
     margin-top: 0; /* Fix */
   }
 }
-
-/* Fix to review */
-
-.speaker-block {
-  max-width: 100px;
-}
-
     </style>
   <body>
     <section class="program-section">
